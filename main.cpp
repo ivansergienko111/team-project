@@ -76,11 +76,14 @@ int main() {
                 break;
             }
 
-            
+
             case 5: {
                 double a, b, h;
                 cout << "Введите a, b, h: ";
                 if (!(cin >> a >> b >> h)) return 1;
+                if (a<=0 || b<=0 ||  h<=0){
+                    cout<<"Ошибка: размеры должны быть больше нуля!";
+                }
                 cout << "Площадь трапеции = "
                     << trapezoidArea(a, b, h) << " кв. ед.\n";
                 break;
@@ -90,6 +93,9 @@ int main() {
                 double a, b;
                 cout << "Введите a, b: ";
                 if (!(cin >> a >> b)) return 1;
+                if (a<=0 || b<=0){
+                    cout<<"Ошибка: размеры должны быть больше 0!";
+                }
                 cout << "Средняя линия трапеции = "
                     << trapezoidMidline(a, b) << " ед.\n";
                 break;
