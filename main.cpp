@@ -7,7 +7,7 @@
 
 #include "nigmatov.h"
 #include "sergienko.h"
-// #include "vinogradov.h"
+ #include "vinogradov.h"
 // === КОНЕЦ БЛОКА ПОДКЛЮЧЕНИЙ ===
 
 using namespace std;
@@ -21,9 +21,12 @@ int main() {
 
         // === БЛОК МЕНЮ: каждый участник добавляет свои пункты ===
         cout << "1. Конечная скорость\n";
-	cout << "2. Перемещение\n";	
+	    cout << "2. Перемещение\n";	
         cout << "3. Площадь эллипса\n";
         cout << "4. Приближённый периметр эллипса\n";
+        cout << "5. Площадь трапеции\n";
+        cout << "6. Средняя линия трапеции\n";
+
 	
 
 
@@ -73,10 +76,24 @@ int main() {
                 break;
             }
 
+            
+            case 5: {
+                double a, b, h;
+                cout << "Введите a, b, h: ";
+                if (!(cin >> a >> b >> h)) return 1;
+                cout << "Площадь трапеции = "
+                    << trapezoidArea(a, b, h) << " кв. ед.\n";
+                break;
+            }
 
-		
-		
-
+            case 6: {
+                double a, b;
+                cout << "Введите a, b: ";
+                if (!(cin >> a >> b)) return 1;
+                cout << "Средняя линия трапеции = "
+                    << trapezoidMidline(a, b) << " ед.\n";
+                break;
+            }
             // === КОНЕЦ БЛОКА ОБРАБОТКИ ===
 
             case 0:
