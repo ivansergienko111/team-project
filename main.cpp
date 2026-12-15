@@ -4,8 +4,9 @@
 #include <iostream>
 
 // === БЛОК ПОДКЛЮЧЕНИЙ: каждый участник добавляет свой заголовочный файл ===
-// #include "sergienko.h"
+
 #include "nigmatov.h"
+#include "sergienko.h"
 // #include "vinogradov.h"
 // === КОНЕЦ БЛОКА ПОДКЛЮЧЕНИЙ ===
 
@@ -13,23 +14,42 @@ using namespace std;
 
 int main() {
     int choice;
+	double v0, a, t;
 
     do {
         cout << "\n=== Командный проект: сборник расчётов ===\n";
 
         // === БЛОК МЕНЮ: каждый участник добавляет свои пункты ===
+        cout << "1. Конечная скорость\n";
+	cout << "2. Перемещение\n";	
         cout << "3. Площадь эллипса\n";
         cout << "4. Приближённый периметр эллипса\n";
+	
+
 
         // === КОНЕЦ БЛОКА МЕНЮ ===
 
         cout << "0. Выход\n";
         cout << "Выберите пункт: ";
-        cin >> choice;
+        if (!(cin >> choice)) return 1;
 
         switch (choice) {
 
             // === БЛОК ОБРАБОТКИ: каждый участник добавляет свои case ===
+            case 1:
+                cout << "Введите v0, a, t: ";
+                if (!(cin >> v0 >> a >> t)) return 1;
+                cout << "Конечная скорость = "
+                     << finalSpeed(v0, a, t) << " м/с\n";
+                break;
+
+            case 2:
+                cout << "Введите v0, a, t: ";
+                if (!(cin >> v0 >> a >> t)) return 1;
+                cout << "Перемещение = "
+                     << displacement(v0, a, t) << " м\n";
+                break;
+
             case 3: {
                 double a, b;
                 cout << "Введите полуоси a, b: ";
@@ -53,6 +73,9 @@ int main() {
                 break;
             }
 
+
+		
+		
 
             // === КОНЕЦ БЛОКА ОБРАБОТКИ ===
 
